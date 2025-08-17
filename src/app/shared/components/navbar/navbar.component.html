@@ -1,0 +1,86 @@
+<nav class="bg-white dark:bg-gray-900 fixed w-full z-20 top-0 start-0 border-b border-gray-200 dark:border-gray-600 shadow-lg">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+    <!-- Logo -->
+    <h2 class="text-gray-900 dark:text-white font-bold text-2xl">YOURBLOG</h2>
+
+    <!-- Mobile Menu Button & Get Started Button -->
+    <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse items-center">
+      <button type="button"
+              class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-all duration-200">
+        <a routerLink="/login">Get Started</a>
+      </button>
+
+      <button data-collapse-toggle="navbar-sticky" type="button"
+              class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600 transition-all duration-200"
+              aria-controls="navbar-sticky" aria-expanded="false">
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+             viewBox="0 0 17 14">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M1 1h15M1 7h15M1 13h15"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navigation Menu -->
+    <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+      <ul
+        class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50
+               md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-white
+               dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700 md:items-center">
+
+        <!-- Home Link -->
+        <li>
+          <a routerLink="/timeline"
+             class="block py-2 px-3 text-gray-900 hover:text-blue-700 rounded-sm md:bg-transparent md:p-2
+                    md:dark:text-white md:hover:text-blue-500 transition-all duration-200">
+            Home
+          </a>
+        </li>
+
+        <!-- My Posts Link -->
+        <li>
+          <a routerLink="/my-posts"
+             class="block py-2 px-3 text-gray-900 hover:text-purple-700 rounded-sm md:bg-transparent md:p-2
+                    md:dark:text-white md:hover:text-purple-500 transition-all duration-200">
+            My Posts
+          </a>
+        </li>
+
+        <!-- Profile Link -->
+        <li>
+          <a routerLink="/profile"
+             class="group flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-blue-500 to-purple-600
+                    text-white rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all duration-300
+                    transform hover:scale-105 shadow-lg hover:shadow-xl">
+            <div class="relative">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                   class="w-5 h-5 text-white group-hover:animate-pulse"
+                   fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M5.121 17.804A9 9 0 1118.879 6.196a9 9 0 01-13.758 11.608z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <div
+                class="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white animate-pulse"></div>
+            </div>
+            <span
+              class="font-semibold text-sm bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent
+                     group-hover:from-yellow-200 group-hover:to-white transition-all duration-300">
+              Welcome {{ userName }}
+            </span>
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 class="w-4 h-4 text-white opacity-70 group-hover:opacity-100 transform group-hover:translate-x-1 transition-all duration-300"
+                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+

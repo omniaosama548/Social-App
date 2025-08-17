@@ -1,0 +1,54 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white shadow-lg rounded-lg p-6 flex flex-col items-center gap-4">
+    <!-- صورة المستخدم -->
+    <img
+      *ngIf="Profile"
+      [src]="Profile.photo || 'https://via.placeholder.com/150'"
+      alt="User Photo"
+      class="w-32 h-32 rounded-full border-4 border-blue-500 object-cover"
+    />
+
+    <!-- بيانات المستخدم -->
+    <h2 class="text-2xl font-bold text-gray-800" *ngIf="Profile">{{ Profile.name }}</h2>
+    <p class="text-gray-600" *ngIf="Profile">{{ Profile.email }}</p>
+
+    <div class="grid grid-cols-2 gap-4 mt-4 text-sm text-gray-700" *ngIf="Profile">
+      <div>
+        <span class="font-semibold">Gender:</span> {{ Profile.gender }}
+      </div>
+      <div>
+        <span class="font-semibold">Date of Birth:</span>
+        {{ Profile.dateOfBirth | date }}
+      </div>
+      <div>
+        <span class="font-semibold">Joined:</span>
+        {{ Profile.createdAt | date }}
+      </div>
+      <div>
+        <span class="font-semibold">User ID:</span> {{ Profile._id }}
+      </div>
+    </div>
+
+    <!-- أزرار النستد روت -->
+    <div class="flex gap-4 mt-6">
+      <a
+        routerLink="/profile/changepassword"
+        class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition"
+      >
+        Change Password
+      </a>
+      <a
+        routerLink="/profile/uploadphoto"
+        class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition"
+      >
+        Upload Photo
+      </a>
+    </div>
+  </div>
+
+  <!-- مكان عرض النستد روت -->
+  <div class="mt-8">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+

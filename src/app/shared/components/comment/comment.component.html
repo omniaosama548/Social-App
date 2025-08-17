@@ -1,0 +1,106 @@
+<div>
+  <!-- Comments list -->
+  <div class="flex flex-col justify-between gap-4 max-h-96 overflow-auto">
+    @for(comment of Comments; track comment._id) {
+      <div class="bg-gray-100 border border-gray-200 rounded-2xl p-5 relative">
+        <div class="flex justify-between items-center">
+          <div class="flex gap-x-5 items-center">
+            <div>
+              <img class="w-12 h-12 rounded-full" [src]="comment.commentCreator.photo" alt="">
+            </div>
+            <h2 class="text-gray-800 font-bold">{{comment.commentCreator.name}}</h2>
+            <p class="text-gray-400">{{comment.createdAt | date:'medium'}}</p>
+          </div>
+
+          <!-- Dropdown trigger -->
+          <div class="relative">
+            <button (click)="toggleCommentMenu(comment._id)">
+              <i class="fa-solid fa-ellipsis cursor-pointer"></i>
+            </button>
+
+            <!-- Dropdown menu -->
+            <div *ngIf="openCommentMenuId === comment._id"
+                 class="absolute right-0 mt-2 w-32 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+              <ul class="py-2 text-sm text-gray-700">
+                <li>
+                  <button (click)="onUpdateComment(comment)"
+                          class="block w-full px-4 py-2 hover:bg-gray-100 text-left">
+                    Update
+                  </button>
+                  <div *ngIf="selectedComment"
+     class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+
+  <div class="bg-white rounded-2xl shadow-2xl w-[400px] max-w-full">
+    <div class="flex justify-between items-center border-b px-5 py-3">
+      <h2 class="text-lg font-semibold text-gray-700">Edit Comment</h2>
+      <button (click)="selectedComment=null" class="text-gray-500 hover:text-gray-800">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <form (ngSubmit)="submitUpdateComment()" class="p-5 flex flex-col gap-4">
+      <textarea [(ngModel)]="selectedComment.content" name="content"
+                rows="3"
+                class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500
+                       focus:outline-none resize-none"
+                placeholder="Edit your comment..."></textarea>
+
+      <div class="flex justify-end gap-3 mt-4">
+        <button type="button" (click)="selectedComment=null"
+                class="px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition">
+          Cancel
+        </button>
+        <button type="submit"
+                class="px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">
+          Save
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+                </li>
+                <li>
+                  <button (click)="onDeleteComment(comment._id)"
+                          class="block w-full px-4 py-2 hover:bg-gray-100 text-left text-red-500">
+                    Delete
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-gray-500">{{comment.content}}</p>
+      </div>
+    }
+  </div>
+
+  <!-- Add new comment -->
+  <div>
+    <form [formGroup]="createCommentForm" (ngSubmit)="addComment()">
+      <label for="chat" class="sr-only">Your message</label>
+      <div class="flex items-center px-3 py-2 rounded-lg bg-gray-50 dark:bg-gray-700">
+        <textarea formControlName="content"
+                  id="chat"
+                  rows="1"
+                  class="block mx-4 p-2.5 w-full text-sm text-gray-900 bg-white rounded-lg border border-gray-300
+                         focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:border-gray-600
+                         dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  placeholder="Your message..."></textarea>
+
+        <button type="submit"
+                class="inline-flex justify-center p-2 text-blue-600 rounded-full cursor-pointer
+                       hover:bg-blue-100 dark:text-blue-500 dark:hover:bg-gray-600">
+          <svg class="w-5 h-5 rotate-90 rtl:-rotate-90"
+               aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+               fill="currentColor" viewBox="0 0 18 20">
+            <path d="m17.914 18.594-8-18a1 1 0 0 0-1.828 0l-8 18a1 1 0 0 0 1.157 1.376L8 18.281V9a1 1 0 0 1 2 0v9.281l6.758 1.689a1 1 0 0 0 1.156-1.376Z"/>
+          </svg>
+          <span class="sr-only">Send message</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

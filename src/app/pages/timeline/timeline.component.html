@@ -1,0 +1,92 @@
+<section class="w-[40%] mx-auto flex flex-col gap-6 min-h-screen">
+<div class="bg-white rounded-2xl p-5">
+<div class="mb-6">
+<input type="text"
+   (click)="openModal()"
+   readonly
+   id="default-input"
+   placeholder="What is in your mind...."
+   class="border border-gray-300 rounded-lg
+          focus:ring-blue-500 focus:border-blue-500 cursor-pointer
+          block w-full p-2.5
+          text-gray-900 placeholder-gray-900">
+</div>
+
+  </div>
+<!-- Modal toggle -->
+<!-- Main modal -->
+<!-- Main modal -->
+@if(isModalOpen){
+<div id="default-modal" tabindex="-1"
+     class="fixed top-0 right-0 left-0 z-50 flex justify-center items-center
+            w-full h-screen bg-black bg-opacity-50">
+  <div class="relative p-4 w-full max-w-2xl max-h-full">
+    <!-- Modal content -->
+    <div class="relative bg-white rounded-lg shadow-sm dark:bg-gray-700">
+
+      <!-- Modal header -->
+      <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-600">
+        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Add New Post</h3>
+        <button type="button" (click)="closeModal()"
+                class="text-gray-400 hover:text-gray-900 rounded-lg text-sm w-8 h-8 flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="p-4 space-y-4">
+        <textarea [(ngModel)]="savedInput"
+          class="block w-full p-2.5 border rounded-lg"
+          placeholder="Write your thoughts here..."></textarea>
+
+        <input (change)="savesImage($event)" type="file" class="block" />
+      </div>
+
+      <!-- Modal footer -->
+      <div class="flex items-center p-4 border-t border-gray-200 dark:border-gray-600">
+        <button type="button" (click)="submitCreatePost()"
+                class="bg-blue-700 text-white px-5 py-2.5 rounded-lg hover:bg-blue-800">
+          Post
+        </button>
+        <button type="button" (click)="closeModal()"
+                class="ml-3 border px-5 py-2.5 rounded-lg">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+}
+
+
+<!--one post-->
+
+@for (post of postRes;track post._id ){
+  <div class="bg-white rounded-2xl p-5 flex flex-col gap-3">
+  <div class="flex justify-between items-center">
+    <div class="flex gap-x-5">
+      <div><img class="w-12 h-12 rounded-full" [src]="post.user.photo" alt=""></div>
+      <div>
+        <h2 class="text-gray-800 font-bold">{{post.user.name}}</h2>
+        <p class="text-gray-400">{{post.createdAt | date:'medium'}}</p>
+      </div>
+    </div>
+    <div>
+      <i class="fa-solid fa-ellipsis"></i>
+    </div>
+  </div>
+  <div>
+    <p class="text-gray-700">{{post.body}}</p>
+  </div>
+  <img class="w-full" [src]="post.image" alt="">
+  <button #showCommentsBtn class="bg-blue-600 rounded-2xl px-3 py-2 text-white cursor-pointer">Show Comments</button>
+ @defer (on interaction(showCommentsBtn)) {
+  <app-comment [PostId]="post._id"></app-comment>
+ }
+
+</div>
+}
+
+
+</section>
