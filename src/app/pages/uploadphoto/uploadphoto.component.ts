@@ -30,7 +30,7 @@ export class UploadphotoComponent {
         alert('Photo uploaded successfully!');
         console.log(res);
         this.userServ.getLoggedUserData().subscribe(res => {
-        this.userServ.setUserData(res.user);
+        this.userServ.userDataSubject.next(res.user)
       });
       },
       error: (err) => {

@@ -1,11 +1,15 @@
-
-
 <form [formGroup]="loginObj" (ngSubmit)="confirmLogin()" class="max-w-sm mx-auto">
   <div class="mb-5">
     <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-900">Your email</label>
     <input type="email" formControlName="email" id="email"
       class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
       placeholder="name@flowbite.com" required />
+
+
+    <div *ngIf="loginObj.get('email')?.touched && loginObj.get('email')?.errors" class="text-red-500 text-sm mt-1">
+  <div *ngIf="loginObj.get('email')?.errors?.['required']">Email is required</div>
+  <div *ngIf="loginObj.get('email')?.errors?.['email']">Email is not valid</div>
+</div>
   </div>
 
   <div class="mb-5">
@@ -13,6 +17,12 @@
     <input type="password" id="password" formControlName="password"
       class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
       required />
+
+<div *ngIf="loginObj.get('password')?.touched && loginObj.get('password')?.errors" class="text-red-500 text-sm mt-1">
+  <div *ngIf="loginObj.get('password')?.errors?.['required']">Password is required</div>
+  <div *ngIf="loginObj.get('password')?.errors?.['pattern']">Password is not valid</div>
+</div>
+
   </div>
 
   <button type="submit"
@@ -20,11 +30,16 @@
     Submit
   </button>
 
+  
+  <div *ngIf="errorMessage" class="mt-3 text-red-500 text-sm text-center">
+    {{ errorMessage }}
+  </div>
 
   <p class="mt-4 text-sm text-gray-900 dark:text-gray-600 text-center">
     Don't have an account?
     <a routerLink="/register" class="text-blue-600 hover:underline">Register</a>
   </p>
 </form>
+
 
 

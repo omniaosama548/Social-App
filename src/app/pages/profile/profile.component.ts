@@ -16,13 +16,12 @@ userServ=inject(UsersService)
 Profile: Iuser |null=null;
 
 ngOnInit(): void {
-  this.userServ.userData$.subscribe(user => {
-      this.Profile = user;
-    });
+
   this.userServ.getLoggedUserData().subscribe({
     next:(response)=>{console.log(response.user)
       this.Profile=response.user
-      this.userServ.setUserData(response.user);
+      this.userServ.userDataSubject.next(response.user)
+      
     }
   })
 

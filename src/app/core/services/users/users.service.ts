@@ -3,17 +3,16 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Iuser } from '../../interfaces/iuser';
+import { Router } from '@angular/router';
 @Injectable({
   providedIn: 'root'
 })
 export class UsersService {
 
-  constructor(private http:HttpClient) { }
-  private userDataSubject = new BehaviorSubject<Iuser | null>(null);
-    userData$ = this.userDataSubject.asObservable();
-    setUserData(user: Iuser) {
-    this.userDataSubject.next(user);
-  }
+  constructor(private http:HttpClient, private router: Router) {}
+  isloggedIn=new BehaviorSubject<boolean>(localStorage.getItem('Token') ? true : false);
+ userDataSubject = new BehaviorSubject<Iuser | null>(null);
+    
   signUp(data:any):Observable<any>{
     return this.http.post(`${environment.baseUrl}users/signup`,data)
   }
@@ -29,4 +28,10 @@ export class UsersService {
    getLoggedUserData():Observable<any>{
     return this.http.get(`${environment.baseUrl}users/profile-data`)
   }
+  logout(){
+  localStorage.removeItem('token');
+ this.router.navigate(['/login']);
+ this.isloggedIn.next(false);
+
+}
 }

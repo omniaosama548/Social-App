@@ -11,17 +11,39 @@ import { UsersService } from '../../../core/services/users/users.service';
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss'
 })
-export class NavbarComponent implements OnInit{
+export class NavbarComponent implements OnInit {
+  userName?: string;
+  token: string | null = null;
+isLoggedIn: boolean = false;
+  private userServ = inject(UsersService);
+  constructor(private router: Router) {}
 
-userName: string | undefined;
-userServ=inject(UsersService)
-ngOnInit(): void {
-  this.userServ.getLoggedUserData().subscribe({
-    next:(response)=>{console.log(response.user)
-      this.userName=response.user.name
-    }
+  ngOnInit(): void {
+        this.userServ.isloggedIn.subscribe( {
+     next:(value)=>{this.isLoggedIn = value;},
   })
+this.userServ.userDataSubject.subscribe({
+  next:(value)=>{this.userName=value?.name}
+})
 
+    if (this.isLoggedIn==true) {
+      this.userServ.getLoggedUserData().subscribe({
+        next: (response) => {
+          this.userName = response?.user?.name ?? '';
+        },
+
+        error: () => {
+
+          this.logout();
+        }
+      });
+
+    }
   }
 
+  logout(): void {
+ localStorage.removeItem('Token');
+  this.userServ.isloggedIn.next(false);
+ this.router.navigate(['/login'])
+  }
 }

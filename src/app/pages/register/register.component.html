@@ -1,63 +1,88 @@
-<form [formGroup]="registerObj" (ngSubmit)="confirmRegister()" class="max-w-md mx-auto p-6 bg-white rounded-lg shadow-md space-y-4">
-  <!-- Name -->
-  <div>
-    <label for="name" class="block mb-2 text-sm font-medium text-gray-900">Name</label>
-    <input formControlName="name" type="text" id="name" name="name" placeholder="Enter your name" required
-      class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
-  </div>
+<form [formGroup]="registerObj" (ngSubmit)="confirmRegister()" class="max-w-lg mx-auto p-6 bg-white rounded-lg shadow-md space-y-4">
 
-  <!-- Email -->
-  <div>
-    <label for="email" class="block mb-2 text-sm font-medium text-gray-900">Email</label>
-    <input formControlName="email" type="email" id="email" name="email" placeholder="example@email.com" required
-      class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
-  </div>
-
-  <!-- Password -->
-  <div>
-    <label for="password" class="block mb-2 text-sm font-medium text-gray-900">Password</label>
-    <input formControlName="password" type="password" id="password" name="password" placeholder="••••••••" required
-      class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
-  </div>
-
-  <!-- Confirm Password -->
-  <div>
-    <label for="confirm-password" class="block mb-2 text-sm font-medium text-gray-900">Confirm Password</label>
-    <input formControlName="rePassword" type="password" id="confirm-password" name="confirm-password" placeholder="••••••••" required
-      class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
-  </div>
-
-  <!-- Date of Birth -->
-  <div>
-    <label for="dob" class="block mb-2 text-sm font-medium text-gray-900">Date of Birth</label>
-    <input formControlName="dateOfBirth" type="date" id="dob" name="dob" required
-      class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
-  </div>
-
-  <!-- Gender -->
-  <div>
-    <label class="block mb-2 text-sm font-medium text-gray-900">Gender</label>
-    <div class="flex items-center gap-4">
-      <div class="flex items-center">
-        <input formControlName="gender" id="male" type="radio" name="gender" value="male" class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500" required>
-        <label for="male" class="ms-2 text-sm font-medium text-gray-900">Male</label>
+  <!-- Name & Email Row for larger screens -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- Name -->
+    <div>
+      <label for="name" class="block mb-2 text-sm font-medium text-gray-900">Name</label>
+      <input formControlName="name" type="text" id="name" placeholder="Enter your name" class="w-full p-2.5 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+      <div *ngIf="registerObj.get('name') as nameCtrl">
+        <div *ngIf="nameCtrl.touched && nameCtrl.errors?.['required']" class="text-red-500 text-sm mt-1">Name is required</div>
       </div>
-      <div class="flex items-center">
-        <input formControlName="gender" id="female" type="radio" name="gender" value="female" class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500">
-        <label for="female" class="ms-2 text-sm font-medium text-gray-900">Female</label>
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label for="email" class="block mb-2 text-sm font-medium text-gray-900">Email</label>
+      <input formControlName="email" type="email" id="email" placeholder="example@email.com" class="w-full p-2.5 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+      <div *ngIf="registerObj.get('email') as emailCtrl">
+        <div *ngIf="emailCtrl.touched && emailCtrl.errors?.['required']" class="text-red-500 text-sm mt-1">Email is required</div>
+        <div *ngIf="emailCtrl.touched && emailCtrl.errors?.['email']" class="text-red-500 text-sm mt-1">Invalid email format</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password & Confirm Password Row -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- Password -->
+    <div>
+      <label for="password" class="block mb-2 text-sm font-medium text-gray-900">Password</label>
+      <input formControlName="password" type="password" id="password" placeholder="••••••••" class="w-full p-2.5 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+      <div *ngIf="registerObj.get('password') as passCtrl">
+        <div *ngIf="passCtrl.touched && passCtrl.errors?.['required']" class="text-red-500 text-sm mt-1">Password is required</div>
+      </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div>
+      <label for="confirm-password" class="block mb-2 text-sm font-medium text-gray-900">Confirm Password</label>
+      <input formControlName="rePassword" type="password" id="confirm-password" placeholder="••••••••" class="w-full p-2.5 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+      <div *ngIf="registerObj.get('rePassword') as rePassCtrl">
+        <div *ngIf="rePassCtrl.touched && rePassCtrl.errors?.['required']" class="text-red-500 text-sm mt-1">Confirm Password is required</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Date of Birth & Gender Row -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- Date of Birth -->
+    <div>
+      <label for="dob" class="block mb-2 text-sm font-medium text-gray-900">Date of Birth</label>
+      <input formControlName="dateOfBirth" type="date" id="dob" class="w-full p-2.5 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+      <div *ngIf="registerObj.get('dateOfBirth') as dobCtrl">
+        <div *ngIf="dobCtrl.touched && dobCtrl.errors?.['required']" class="text-red-500 text-sm mt-1">Date of Birth is required</div>
+      </div>
+    </div>
+
+    <!-- Gender -->
+    <div>
+      <label class="block mb-2 text-sm font-medium text-gray-900">Gender</label>
+      <div class="flex items-center gap-4">
+        <div class="flex items-center">
+          <input formControlName="gender" id="male" type="radio" value="male" class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+          <label for="male" class="ms-2 text-sm font-medium text-gray-900">Male</label>
+        </div>
+        <div class="flex items-center">
+          <input formControlName="gender" id="female" type="radio" value="female" class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+          <label for="female" class="ms-2 text-sm font-medium text-gray-900">Female</label>
+        </div>
+      </div>
+      <div *ngIf="registerObj.get('gender') as genderCtrl">
+        <div *ngIf="genderCtrl.touched && genderCtrl.errors?.['required']" class="text-red-500 text-sm mt-1">Gender is required</div>
       </div>
     </div>
   </div>
 
   <!-- Submit Button -->
-  <button type="submit"
-    class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
-    Register
-  </button>
+  <button type="submit" class="w-full bg-blue-600 text-white rounded-lg py-2.5 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300">Register</button>
+
+  <!-- Server error -->
+  <div *ngIf="errorMessage as err" class="mt-3 text-red-500 text-sm text-center">{{ err }}</div>
 
   <!-- Login Link -->
   <p class="mt-4 text-sm text-gray-600 text-center">
-    Already have an account?
-    <a routerLink="/login" class="text-blue-600 cursor-pointer hover:underline">Login</a>
+    Already have an account? <a routerLink="/login" class="text-blue-600 hover:underline">Login</a>
   </p>
 </form>
+
+
